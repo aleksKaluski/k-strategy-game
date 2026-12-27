@@ -3,12 +3,16 @@ const jsPsych = initJsPsych({
   on_finish: () => Course.finish(jsPsych, "meeting-05-live")
 });
 
-// estimates for the delay
-let estimates = []
+
+// prepare possible responses
+let amounts = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+let response_options = jsPsych.randomization.shuffle(amounts)
+
 
 // randomize the order
 const optionOrder = jsPsych.randomization.shuffle(["now", "later"]);
 jsPsych.data.addProperties({ left_option: optionOrder[0], right_option: optionOrder[1] });
+
 
 const instructions = {
   type: jsPsychHtmlButtonResponse,
@@ -16,11 +20,13 @@ const instructions = {
   choices: ["Begin"], data: { task: "instructions" }
 };
 
+
 const instructions_after_practice = {
   type: jsPsychHtmlButtonResponse,
   stimulus: `<p>INSTRUCTIONS AFTER PRACTICE</p>`,
   choices: ["Go to test"], data: { task: "instructions" }
 };
+
 
 const debriefing = {
   type: jsPsychHtmlButtonResponse,
@@ -40,34 +46,25 @@ const startTrial = {
 };
 
 
+
 const decisionTrial = {
   // trial decision schema for introducion
   type: jsPsychHtmlButtonResponse,
-  stimulus: '<div class="choice-arena" id="choice-arena"><p class="choice-prompt">INSTRUCTIONS</p><div id="start-region"></div></div>',
-  choices: [],
-  button_layout: "flex",
-  css_classes: ["choice-task"],
-  button_html: (label, index) => {
-    const id = ["left-choice", "right-choice"][index];
-    return `<button class="jspsych-btn offer" id="${id}">${label}</button>`;
-  },
+  stimulus: "<p>What amount do you request?</p>",  choices: [],
+
   data: {
     task: "intertemporal_choice"
   },
 
-
   on_start: trial => {
-    // const now = jsPsych.evaluateTimelineVariable("amount_now");
-    // const later = jsPsych.evaluateTimelineVariable("amount_later");
-    // const days = jsPsych.evaluateTimelineVariable("delay_days");
     const labels = {
       now: `<span class="amount">${4}</span>`,
       later: `<span class="amount">${4}</span>`
     };
-    trial.choices = optionOrder.map(option => labels[option]);
+    trial.choices = response_options;
   },
   on_finish: data => {
-    data.choice = optionOrder[data.response];
+    data.choice = response_options[data.response];
   }
 };
 
@@ -75,7 +72,6 @@ const showResuls = {
   type: jsPsychHtmlButtonResponse,
   choices: ["Finish"],
 };
-
 
 // blocks = jsPsych.randomization.shuffle(blocks);
 jsPsych.run([instructions, startTrial, decisionTrial, instructions_after_practice, debriefing]);
