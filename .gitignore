@@ -1,0 +1,36 @@
+# Participant data: never commit
+/data/
+/results/
+jatos_results*
+meeting-05-live*.csv
+meeting-05-live*.json
+classroom-pilot*.csv
+classroom-pilot*.json
+
+# JATOS study exports
+*.jzip
+
+# Papers (copyrighted)
+*.pdf
+
+# Python analysis
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# nodes
+node_modules/
+
+# Secrets
+.env
+
+# Editor and OS
+.vscode/
+.idea/
+.directory
+.DS_Store
+Thumbs.db
+*~
+*.swp
