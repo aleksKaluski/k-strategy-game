@@ -1,0 +1,57 @@
+[
+  {
+    "file": "jspsych.js",
+    "url": "https://unpkg.com/jspsych@8.2.3/dist/index.browser.min.js",
+    "sha256": "1746aff081a47b45169139be3b17ea5440adc81020b58bbe691305419c0f3883"
+  },
+  {
+    "file": "jspsych.css",
+    "url": "https://unpkg.com/jspsych@8.2.3/css/jspsych.css",
+    "sha256": "80708cec0e2573cb00ca5db6760812183e75fb04f4718ce507e9295a58d2b13a"
+  },
+  {
+    "file": "plugin-html-button-response.js",
+    "url": "https://unpkg.com/@jspsych/plugin-html-button-response@2.1.0/dist/index.browser.min.js",
+    "sha256": "d4df2ebfd7dfac1451198dcb2b3ea45ad810eda7aa24e45e6851e1b531cbf0c9"
+  },
+  {
+    "file": "plugin-html-keyboard-response.js",
+    "url": "https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.1.0/dist/index.browser.min.js",
+    "sha256": "8d86305711c0e78cf2dab1d922f0d24e81137378cc717fea8f44761ece57952a"
+  },
+  {
+    "file": "plugin-image-keyboard-response.js",
+    "url": "https://unpkg.com/@jspsych/plugin-image-keyboard-response@2.1.0/dist/index.browser.min.js",
+    "sha256": "32e56c4fc59cf09fbd444223b0419bd3d3a8256ab7148a240b3051fbc8123df6"
+  },
+  {
+    "file": "plugin-preload.js",
+    "url": "https://unpkg.com/@jspsych/plugin-preload@2.1.0/dist/index.browser.min.js",
+    "sha256": "57bc73acd351c42f73069611acaff8f65fb4c1d5754af7d6f9657051ce8dee66"
+  },
+  {
+    "file": "plugin-browser-check.js",
+    "url": "https://unpkg.com/@jspsych/plugin-browser-check@2.1.0/dist/index.browser.min.js",
+    "sha256": "bdee6ebf31df30faf5e1ac3a76c5da7b598bc6587336863d540a36f2dc459e87"
+  },
+  {
+    "file": "plugin-fullscreen.js",
+    "url": "https://unpkg.com/@jspsych/plugin-fullscreen@2.1.0/dist/index.browser.min.js",
+    "sha256": "c1be839ab496a5241f5df56a73e72ce0a5feae95b50033af1d14cf0367336354"
+  },
+  {
+    "file": "extension-mouse-tracking.js",
+    "url": "https://unpkg.com/@jspsych/extension-mouse-tracking@1.2.0/dist/index.browser.min.js",
+    "sha256": "5af1a039196283fc0c0fc988bf06be1581f3b724dc3c346e45b2a96d5e91c927"
+  },
+  {
+    "file": "jspsych.LICENSE",
+    "url": "https://raw.githubusercontent.com/jspsych/jsPsych/jspsych%408.2.3/license.txt",
+    "sha256": "412c203cb08996fa95525ad0a98a79985f844a7d23b9bef31a6eb2b864600fc9"
+  },
+  {
+    "file": "OpenSans.LICENSE",
+    "url": "https://raw.githubusercontent.com/googlefonts/opensans/fd7a645281f775d013d64829a284068f83fc3b2b/OFL.txt",
+    "sha256": "01cd5ffb3a528c219a86e49a814c6c53bd8a69b9a3c305dd237074ba1c811af7"
+  }
+]

@@ -1,0 +1,11 @@
+.choice-task .jspsych-btn { margin: 0; box-sizing: border-box; }
+.jspsych-content.choice-task { position: relative; width: min(680px, 90vw); max-width: none; }
+.choice-arena { position: relative; width: 100%; height: 400px; }
+.choice-task #jspsych-html-button-response-btngroup { position: absolute; inset: 0; width: 100%; height: 400px; }
+.choice-task .offer { position: absolute; top: 40px; width: 36%; min-height: 90px; padding: 12px; }
+.choice-task #left-choice { left: 3%; }
+.choice-task #right-choice { right: 3%; }
+.choice-task #start-button, #start-region { position: absolute; left: 50%; top: 330px; width: 90px; height: 44px; transform: translateX(-50%); }
+#start-region { border: 1px dashed #b4bec7; border-radius: 6px; box-sizing: border-box; }
+.choice-prompt { position: absolute; top: 205px; width: 100%; margin: 0; }
+.choice-task .amount { display: block; font-size: 1.6rem; }

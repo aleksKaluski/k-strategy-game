@@ -1,0 +1,19 @@
+:root { color-scheme: light; }
+body { background: #f5f7fa; color: #182338; }
+.jspsych-content { max-width: 56rem; width: 92%; }
+.card { max-width: 46rem; margin: 1rem auto; padding: 1.5rem; background: white; border: 1px solid #dbe2eb; border-radius: .65rem; }
+h1, h2 { line-height: 1.25; }
+p { line-height: 1.6; }
+.fixation { font-size: 3rem; }
+.stimulus, .stroop-word, .arrow-stimulus { font-size: 3rem; line-height: 1.5; }
+.arrow-stimulus { font-family: monospace; white-space: pre; }
+.hint { color: #48576e; }
+.jspsych-btn { font-size: 1rem; padding: .7rem 1.2rem; }
+.jspsych-btn:focus-visible { outline: 3px solid #215dc8; outline-offset: 3px; }
+#jspsych-image-keyboard-response-stimulus { max-width: 80vw; max-height: 45vh; }
+.mouse-arena { width: min(700px, 85vw); height: 180px; }
+.mouse-word { font-size: 2.5rem; padding-top: 50px; }
+#left-btn, #right-btn { min-width: 150px; }
+#jspsych-html-button-response-btngroup:has(#left-btn) { width: min(700px, 85vw); gap: 200px; }
+#start-btn { margin-top: 120px; }
+pre { overflow-wrap: anywhere; font-size: .8rem; }
