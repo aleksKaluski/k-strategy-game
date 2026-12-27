@@ -20,6 +20,13 @@ const instructions = {
   choices: ["Begin"], data: { task: "instructions" }
 };
 
+const blockInstructions = {
+  type: jsPsychHtmlButtonResponse,
+  stimulus: `<p>BLOCK A</p>`,
+  choices: ["Begin"], data: { task: "instructions" }
+};
+
+
 
 const instructions_after_practice = {
   type: jsPsychHtmlButtonResponse,
@@ -47,8 +54,9 @@ const startTrial = {
 
 
 
-const decisionTrial = {
-  // trial decision schema for introducion
+const singleChoice = {
+  // A single choice for the study. It has to be multiplied 
+  // into blocks.
   type: jsPsychHtmlButtonResponse,
   stimulus: "<p>What amount do you request?</p>",  choices: [],
 
@@ -66,12 +74,46 @@ const decisionTrial = {
   on_finish: data => {
     data.choice = response_options[data.response];
   }
+}
+
+
+const feedback = {
+  type: jsPsychHtmlButtonResponse,
+  stimulus: `<p>PLACEHOLDER FOR FEEDBACK</p>`,
+  choices: ["Continue"], data: { task: "instructions" }
 };
+
+
 
 const showResuls = {
   type: jsPsychHtmlButtonResponse,
   choices: ["Finish"],
 };
 
+
+function makeBlock(blockInstructions) {
+  // Creates a block of stimuli by repeating it a number of times.
+   
+  // block id
+  const id = crypto.randomUUID()  
+
+
+  return {
+    // repeat each stimuli 5 times
+    timeline: [blockInstructions,
+      {timeline: [singleChoice, feedback], repetitions: 5 }],
+
+    on_timeline_start: () => {
+      console.log('The block procedure just started.')
+    },
+
+    on_timeline_finish: () => {
+      console.log('The block procedure just finished.')
+        },
+
+    data: {id: id},
+  };
+}
+
 // blocks = jsPsych.randomization.shuffle(blocks);
-jsPsych.run([instructions, startTrial, decisionTrial, instructions_after_practice, debriefing]);
+jsPsych.run([instructions, startTrial, makeBlock(blockInstructions), instructions_after_practice, debriefing]);
