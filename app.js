@@ -1,17 +1,12 @@
 const jsPsych = initJsPsych({
   extensions: [{ type: jsPsychExtensionMouseTracking, params: { minimum_sample_time: 16 } }],
-  on_finish: () => Course.finish(jsPsych, "meeting-05-live")
+  on_finish: () => Course.finish(jsPsych, "k-strategy-game")
 });
 
 
 // prepare possible responses
 let amounts = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
 let response_options = jsPsych.randomization.shuffle(amounts)
-
-
-// randomize the order
-const optionOrder = jsPsych.randomization.shuffle(["now", "later"]);
-jsPsych.data.addProperties({ left_option: optionOrder[0], right_option: optionOrder[1] });
 
 
 const instructions = {
@@ -23,26 +18,25 @@ const instructions = {
 const blockInstructions = {
   type: jsPsychHtmlButtonResponse,
   stimulus: `<p>BLOCK A</p>`,
-  choices: ["Begin"], data: { task: "instructions" }
+  choices: ["Begin"], data: { task: "blocIknstructions" }
 };
 
 
-
-const instructions_after_practice = {
+const instructionsAfterPractice = {
   type: jsPsychHtmlButtonResponse,
   stimulus: `<p>INSTRUCTIONS AFTER PRACTICE</p>`,
-  choices: ["Go to test"], data: { task: "instructions" }
+  choices: ["Go to test"], data: { task: "instructionsAfterPractice" }
 };
 
 
 const debriefing = {
   type: jsPsychHtmlButtonResponse,
   stimulus: `<p>DEBRIEF</p>`,
-  choices: ["COntinue"], data: { task: "instructions" }
+  choices: ["COntinue"], data: { task: "debriefing" }
 };
 
 
-const startTrial = {
+const trialInstructions = {
   type: jsPsychHtmlButtonResponse,
   stimulus: '<div class="choice-arena"><p class="choice-prompt">Click Start when you are ready.</p></div>',
   choices: ["Start"],
@@ -53,22 +47,17 @@ const startTrial = {
 };
 
 
-
 const singleChoice = {
   // A single choice for the study. It has to be multiplied 
   // into blocks.
   type: jsPsychHtmlButtonResponse,
-  stimulus: "<p>What amount do you request?</p>",  choices: [],
-
+  stimulus: "<p>What amount do you request?</p>",
+  choices: [],
   data: {
     task: "intertemporal_choice"
   },
 
   on_start: trial => {
-    const labels = {
-      now: `<span class="amount">${4}</span>`,
-      later: `<span class="amount">${4}</span>`
-    };
     trial.choices = response_options;
   },
   on_finish: data => {
@@ -80,7 +69,8 @@ const singleChoice = {
 const feedback = {
   type: jsPsychHtmlButtonResponse,
   stimulus: `<p>PLACEHOLDER FOR FEEDBACK</p>`,
-  choices: ["Continue"], data: { task: "instructions" }
+  choices: ["Continue"],
+  data: { task: "feedback" }
 };
 
 
@@ -111,9 +101,9 @@ function makeBlock(blockInstructions) {
       console.log('The block procedure just finished.')
         },
 
-    data: {id: id},
+    data: {block_id: id},
   };
 }
 
 // blocks = jsPsych.randomization.shuffle(blocks);
-jsPsych.run([instructions, startTrial, makeBlock(blockInstructions), instructions_after_practice, debriefing]);
+jsPsych.run([instructions, trialInstructions, makeBlock(blockInstructions), instructionsAfterPractice, debriefing]);
