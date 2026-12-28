@@ -2,10 +2,10 @@
 /data/
 /results/
 jatos_results*
-meeting-05-live*.csv
-meeting-05-live*.json
 classroom-pilot*.csv
 classroom-pilot*.json
+k-strategy-game*.csv
+k-strategy-game*.json
 
 # JATOS study exports
 *.jzip

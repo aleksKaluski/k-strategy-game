@@ -3,10 +3,55 @@ const jsPsych = initJsPsych({
   on_finish: () => Course.finish(jsPsych, "k-strategy-game")
 });
 
+// values for the experiment
+let history = [] // choices of participant
+let current_bot = NaN // currently employed bot 
+let bot_choice = 0 // last choice of the bot
+
 
 // prepare possible responses
 let amounts = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
 let response_options = jsPsych.randomization.shuffle(amounts)
+
+///////////////////////////////////////////////////////////////
+// bots - strategies with which players interact
+function fixedBot(){
+  // fixed strategy - always returns 19
+  const output = 19
+  return output 
+}
+
+
+function randomBot(){
+// random strategy
+// return random number between 11 and 20
+let output = jsPsych.randomization.randomInt(11, 20)
+return output 
+}
+
+
+function adaptiveBot(history){
+// adaptive strategy
+// take the last choice of the player and return one less
+let output = 0
+
+if (history.at(-1) === 11){
+  output = 20
+}
+
+else if (history.length === 0){
+  output = 20
+}
+
+else {
+  output = participant_choice - 1
+}
+
+return output
+}
+
+///////////////////////////////////////////////////////////////
+
 
 
 const instructions = {
@@ -104,6 +149,29 @@ function makeBlock(blockInstructions) {
     data: {block_id: id},
   };
 }
+
+
+function payoff(participant_choice, bot_choice){
+  // evaluates participant response givent the bot's response
+
+  let output = 0
+
+  // case 1: player's choice is 1 more than
+  // bot's choice
+  if (participant_choice + 1 === bot_choice) {
+    output =  participant_choice + 20
+    }
+  
+  // case 2: no suncess 
+  else {
+    output = participant_choice
+    }
+
+  return {
+    output
+  }
+}
+
 
 // blocks = jsPsych.randomization.shuffle(blocks);
 jsPsych.run([instructions, trialInstructions, makeBlock(blockInstructions), instructionsAfterPractice, debriefing]);
