@@ -1,5 +1,5 @@
 const jsPsych = initJsPsych({
-  extensions: [{ type: jsPsychExtensionMouseTracking, params: { minimum_sample_time: 16 } }],
+  extensions: [{ type: jsPsychExtensionMouseTracking, params: { minimum_sample_time: 16 }}],
   on_finish: () => Course.finish(jsPsych, "k-strategy-game")
 });
 
@@ -22,14 +22,12 @@ function fixedBot(history){
   return output 
 }
 
-
 function randomBot(history){
 // random strategy
 // return random number between 11 and 20
 let output = jsPsych.randomization.randomInt(11, 20)
 return output 
 }
-
 
 function adaptiveBot(history){
 // adaptive strategy
@@ -52,9 +50,6 @@ return output
 }
 
 ///////////////////////////////////////////////////////////////
-
-// bots
-current_bot = fixedBot
 
 const instructions = {
   type: jsPsychHtmlButtonResponse,
@@ -148,7 +143,7 @@ const showResuls = {
 };
 
 
-function makeBlock(blockInstructions) {
+function makeBlock(blockInstructions, bot) {
   // Creates a block of stimuli by repeating it a number of times.
    
   // block id
@@ -161,11 +156,24 @@ function makeBlock(blockInstructions) {
       {timeline: [singleChoice, feedback], repetitions: 5 }],
 
     on_timeline_start: () => {
-      console.log('The block procedure just started.')
+      console.log(`We start with the following parameters:\
+        history: ${history}
+        bot: ${current_bot}
+        bot last choice: ${bot_choice}
+        total rewards: ${total_rewards}`),
+      
+      // set the variables
+      current_bot = bot
+
+      // new history
+      history = []
+      bot_choice = 0
+      total_rewards = 0
+
     },
 
     on_timeline_finish: () => {
-      console.log('The block procedure just finished.')
+      console.log('The block procedure just finished.')      
         },
 
     data: {block_id: id},
@@ -193,5 +201,14 @@ function payoff(participant_choice, bot_choice){
 }
 
 
+// bots
+bots = [fixedBot, randomBot, adaptiveBot]
+blocks = []
+
+for (bot of bots){
+  blocks.push(makeBlock(blockInstructions, bot))
+}
+
+
 // blocks = jsPsych.randomization.shuffle(blocks);
-jsPsych.run([instructions, trialInstructions, makeBlock(blockInstructions), instructionsAfterPractice, debriefing]);
+jsPsych.run([instructions, trialInstructions, blocks, instructionsAfterPractice, debriefing]);
