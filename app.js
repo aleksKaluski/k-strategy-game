@@ -7,6 +7,7 @@ const jsPsych = initJsPsych({
 let history = [] // choices of participant
 let current_bot = NaN // currently employed bot 
 let bot_choice = 0 // last choice of the bot
+let total_rewards = 0
 
 
 // prepare possible responses
@@ -15,14 +16,14 @@ let response_options = jsPsych.randomization.shuffle(amounts)
 
 ///////////////////////////////////////////////////////////////
 // bots - strategies with which players interact
-function fixedBot(){
+function fixedBot(history){
   // fixed strategy - always returns 19
   const output = 19
   return output 
 }
 
 
-function randomBot(){
+function randomBot(history){
 // random strategy
 // return random number between 11 and 20
 let output = jsPsych.randomization.randomInt(11, 20)
@@ -52,7 +53,8 @@ return output
 
 ///////////////////////////////////////////////////////////////
 
-
+// bots
+current_bot = fixedBot
 
 const instructions = {
   type: jsPsychHtmlButtonResponse,
@@ -107,13 +109,33 @@ const singleChoice = {
   },
   on_finish: data => {
     data.choice = response_options[data.response];
+
+    // save the response of the player
+    history.push(response_options[data.response])
   }
 }
 
 
 const feedback = {
   type: jsPsychHtmlButtonResponse,
-  stimulus: `<p>PLACEHOLDER FOR FEEDBACK</p>`,
+  stimulus: () =>{
+    participant_choice = history.at(-1)
+    bot_choice = current_bot(history)
+
+    output = payoff(participant_choice, bot_choice)
+    total_rewards += output
+
+    return `<p>You gained ${output}$
+    Your cumultive reward is ${total_rewards}$</p>`
+
+  },
+  // log the results
+  on_finish: data => {
+    data.reward = output;
+    data.total_rewards = total_rewards;
+    data.bot_choice = bot_choice;
+  },
+
   choices: ["Continue"],
   data: { task: "feedback" }
 };
@@ -167,9 +189,7 @@ function payoff(participant_choice, bot_choice){
     output = participant_choice
     }
 
-  return {
-    output
-  }
+  return output
 }
 
 
