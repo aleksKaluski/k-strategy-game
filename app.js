@@ -49,6 +49,13 @@ else {
 return output
 }
 
+function practiceBot(history){
+// Bot that operates with fixed values
+
+// values that can be returned by the bot
+const values = [12, 11, 11, 12, 11, 19, 19, 19, 19]
+return values[history.length] 
+}
 ///////////////////////////////////////////////////////////////
 
 const instructions = {
@@ -72,6 +79,12 @@ const blockInstructions = {
 
 
 const instructionsAfterPractice = {
+  type: jsPsychHtmlButtonResponse,
+  stimulus: `<p>INSTRUCTIONS AFTER PRACTICE</p>`,
+  choices: ["Go to test"], data: { task: "instructionsAfterPractice" }
+};
+
+const instructionsAfterTrial = {
   type: jsPsychHtmlButtonResponse,
   stimulus: `<p>INSTRUCTIONS AFTER PRACTICE</p>`,
   choices: ["Go to test"], data: { task: "instructionsAfterPractice" }
@@ -154,7 +167,7 @@ const showResuls = {
 };
 
 
-function makeBlock(blockInstructions, bot) {
+function makeBlock(blockInstructions, bot, rounds=5) {
   // Creates a block of stimuli by repeating it a number of times.
    
   // block id
@@ -164,7 +177,7 @@ function makeBlock(blockInstructions, bot) {
   return {
     // repeat each stimuli 5 times
     timeline: [blockInstructions,
-      {timeline: [singleChoice, feedback], repetitions: 5 }],
+      {timeline: [singleChoice, feedback], repetitions: rounds}],
 
     on_timeline_start: () => {
       console.log(`We start with the following parameters:\
@@ -223,5 +236,8 @@ for (bot of bots){
 }
 
 
+// make intructions for practice
+const practiceBlock = makeBlock(practiceInstructions, practiceBot, practice_moves.length)
+
 // blocks = jsPsych.randomization.shuffle(blocks);
-jsPsych.run([instructions, practiceInstructions, trialInstructions, blocks, instructionsAfterPractice, debriefing]);
+jsPsych.run([instructions, practiceInstructions, practiceBlock, instructionsAfterPractice, trialInstructions, blocks, instructionsAfterTrial, debriefing]);
