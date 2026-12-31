@@ -235,9 +235,8 @@ for (bot of bots){
   blocks.push(makeBlock(blockInstructions, bot))
 }
 
-
 // make intructions for practice
-const practiceBlock = makeBlock(practiceInstructions, practiceBot, practice_moves.length)
+const practiceBlock = makeBlock(practiceInstructions, practiceBot, 4)
 
 // blocks = jsPsych.randomization.shuffle(blocks);
 jsPsych.run([instructions, practiceInstructions, practiceBlock, instructionsAfterPractice, trialInstructions, blocks, instructionsAfterTrial, debriefing]);
