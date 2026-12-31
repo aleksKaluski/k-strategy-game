@@ -43,7 +43,7 @@ else if (history.length === 0){
 }
 
 else {
-  output = participant_choice - 1
+  output = history.at(-1) - 1
 }
 
 return output
@@ -54,13 +54,20 @@ return output
 const instructions = {
   type: jsPsychHtmlButtonResponse,
   stimulus: `<p>INITIAL INSTRUCTIONS</p>`,
-  choices: ["Begin"], data: { task: "instructions" }
+  choices: ["Begin"], data: { task: "instructions"}
+};
+
+const practiceInstructions = {
+  type: jsPsychHtmlButtonResponse,
+  stimulus: `<p>PRACTICE BEFORE YOU START</p>`,
+  choices: ["Begin"], data: { task: "blocIknstructions"}
+
 };
 
 const blockInstructions = {
   type: jsPsychHtmlButtonResponse,
-  stimulus: `<p>BLOCK A</p>`,
-  choices: ["Begin"], data: { task: "blocIknstructions" }
+  stimulus: `<p>NEW BLOCK</p>`,
+  choices: ["Begin"], data: { task: "blocIknstructions"}
 };
 
 
@@ -101,24 +108,27 @@ const singleChoice = {
 
   on_start: trial => {
     trial.choices = response_options;
+    bot_choice = current_bot(history)
+    
+
+
   },
   on_finish: data => {
     data.choice = response_options[data.response];
+
+    participant_choice = data.choice
+
+    output = payoff(participant_choice, bot_choice)
+    total_rewards += output
 
     // save the response of the player
     history.push(response_options[data.response])
   }
 }
 
-
 const feedback = {
   type: jsPsychHtmlButtonResponse,
   stimulus: () =>{
-    participant_choice = history.at(-1)
-    bot_choice = current_bot(history)
-
-    output = payoff(participant_choice, bot_choice)
-    total_rewards += output
 
     return `<p>You gained ${output}$
     Your cumultive reward is ${total_rewards}$</p>`
@@ -131,10 +141,11 @@ const feedback = {
     data.bot_choice = bot_choice;
   },
 
+
+
   choices: ["Continue"],
   data: { task: "feedback" }
 };
-
 
 
 const showResuls = {
@@ -176,7 +187,9 @@ function makeBlock(blockInstructions, bot) {
       console.log('The block procedure just finished.')      
         },
 
-    data: {block_id: id},
+    data: {block_id: id,
+    bot_name: bot.name
+    },
   };
 }
 
@@ -192,7 +205,7 @@ function payoff(participant_choice, bot_choice){
     output =  participant_choice + 20
     }
   
-  // case 2: no suncess 
+  // case 2: no sucess 
   else {
     output = participant_choice
     }
@@ -202,8 +215,8 @@ function payoff(participant_choice, bot_choice){
 
 
 // bots
-bots = [fixedBot, randomBot, adaptiveBot]
-blocks = []
+const bots = [fixedBot, randomBot, adaptiveBot]
+let blocks = []
 
 for (bot of bots){
   blocks.push(makeBlock(blockInstructions, bot))
@@ -211,4 +224,4 @@ for (bot of bots){
 
 
 // blocks = jsPsych.randomization.shuffle(blocks);
-jsPsych.run([instructions, trialInstructions, blocks, instructionsAfterPractice, debriefing]);
+jsPsych.run([instructions, practiceInstructions, trialInstructions, blocks, instructionsAfterPractice, debriefing]);
