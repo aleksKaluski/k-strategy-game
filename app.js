@@ -9,6 +9,8 @@ let current_bot = NaN // currently employed bot
 let bot_choice = 0 // last choice of the bot
 let total_rewards = 0
 
+const experiment_id = crypto.randomUUID()  
+
 
 // prepare possible responses
 let amounts = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
@@ -152,6 +154,7 @@ const feedback = {
     data.reward = output;
     data.total_rewards = total_rewards;
     data.bot_choice = bot_choice;
+    data.player_choice = participant_choice;
   },
 
 
@@ -167,7 +170,7 @@ const showResuls = {
 };
 
 
-function makeBlock(blockInstructions, bot, rounds=5) {
+function makeBlock(blockInstructions, bot, rounds=10) {
   // Creates a block of stimuli by repeating it a number of times.
    
   // block id
@@ -201,7 +204,8 @@ function makeBlock(blockInstructions, bot, rounds=5) {
         },
 
     data: {block_id: id,
-    bot_name: bot.name
+    bot_name: bot.name,
+    experiment_id: experiment_id
     },
   };
 }
