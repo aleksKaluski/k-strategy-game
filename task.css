@@ -9,3 +9,9 @@
 #start-region { border: 1px dashed #b4bec7; border-radius: 6px; box-sizing: border-box; }
 .choice-prompt { position: absolute; top: 205px; width: 100%; margin: 0; }
 .choice-task .amount { display: block; font-size: 1.6rem; }
+
+/* added by Claude for the table */
+.feedback-table { margin: 1rem auto; border-collapse: collapse; }
+.feedback-table th, .feedback-table td { padding: .6rem 1.5rem; border-bottom: 1px solid #dbe2eb; }
+.feedback-table td:first-child { text-align: left; color: #48576e; }
+.feedback-table tr:last-child td { font-weight: bold; border-bottom: none; }

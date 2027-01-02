@@ -123,8 +123,6 @@ def main(argv=None):
 
 
     df_result = pd.DataFrame(results)
-     
-
 
 
 if __name__ == "__main__":
